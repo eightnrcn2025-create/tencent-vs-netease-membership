@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腾讯心悦 × 网易游戏会员体系 · 横向对比（含解锁矩阵/数值模型）</title>
+<style>
+  :root{--navy:#1f3864;--tenc:#a83a36;--ne:#2e6b4f;--ne2:#2e6b4f;--ne3:#2e6b4f;
+    --bg:#f5f6f8;--card:#fff;--line:#e3e6ec;--ink:#1c2330;--mut:#6b7280;--ok:#2e6b4f;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(135deg,#1f3864,#2b4a86);color:#fff;padding:24px 22px 18px}
+  header h1{margin:0 0 6px;font-size:20px}
+  header p{margin:0;font-size:12.5px;color:#cdd6ea}
+  nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+    padding:9px 16px;display:flex;flex-wrap:wrap;gap:7px;box-shadow:0 1px 4px rgba(20,30,60,.05)}
+  nav a{font-size:12.5px;color:#374151;text-decoration:none;border:1px solid var(--line);
+    padding:5px 11px;border-radius:999px;transition:.15s}
+  nav a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .wrap{max-width:1300px;margin:0 auto;padding:18px 16px 60px}
+  section{margin:30px 0;scroll-margin-top:64px}
+  h2.sec{font-size:17px;color:var(--navy);margin:0 0 4px;padding-left:11px;border-left:5px solid var(--navy)}
+  .desc{font-size:12.5px;color:var(--mut);margin:0 0 12px;padding-left:16px}
+  .legend{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+  .legend .lg{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+    padding:4px 10px;border-radius:999px;font-size:11.5px;color:var(--mut)}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .controls{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+  .controls button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;
+    font-size:12px;color:#374151;cursor:pointer}
+  .controls button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);
+    box-shadow:0 1px 3px rgba(20,30,60,.06)}
+  table{border-collapse:separate;border-spacing:0;width:100%}
+  th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid #eef0f4;text-align:left}
+  thead th{color:#fff;font-size:12.5px;font-weight:600;line-height:1.4}
+  tbody td{font-size:12.5px;color:#252b36;line-height:1.7}
+  tbody tr.grp td{border-top:2px solid #dfe4ee}
+  tbody tr:hover td{background:#eef5ff}
+  tbody td br{content:"";display:block;margin:3px 0 0}
+  .num{color:#1f3864;font-weight:600}
+  .ok{color:var(--ok);font-weight:700;text-align:center}
+  .no{color:#c9ccd2;text-align:center}
+  .unlock{color:#fff;background:var(--ok);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700}
+  .dimcell{color:#fff;font-weight:700;text-align:center;vertical-align:middle;font-size:12.5px;
+    width:66px;min-width:66px;line-height:1.3}
+  .subcell{background:#eef1f7;font-weight:600;color:#1f3864;min-width:96px}
+  .src{font-size:11px;color:var(--mut)}
+  .src a{display:inline-block;margin:1px 4px 1px 0;color:#2b5fb3;text-decoration:none;border-bottom:1px dotted #9bb4dd}
+  .src a:hover{color:#a83a36}
+  .note{background:#FFF6F2;border:1px solid #f3d9cf;color:#A6321E;font-size:11.5px;padding:8px 12px;border-radius:8px;margin:8px 0 0}
+  .verify{background:#eef7f0;border:1px solid #cfe6d6;border-radius:12px;padding:16px 18px}
+  .verify h3{margin:0 0 8px;font-size:14px;color:#2e6b4f}
+  .shot{background:#fff;border:1px solid #d6dbe4;border-radius:10px;padding:14px 16px;max-width:430px;margin:10px 0}
+  .shot .cap{font-size:11px;color:var(--mut);margin-bottom:8px;border-bottom:1px dashed #e3e6ec;padding-bottom:6px}
+  .shot table{width:100%}
+  .shot td{border-bottom:1px solid #eef0f4;padding:5px 8px;font-size:12.5px}
+  .shot td:first-child{font-weight:700;color:#1f3864;width:64px}
+  .sources{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .sources h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+  .sources ol{margin:0;padding-left:20px;columns:2;column-gap:34px}
+  .sources li{font-size:12px;margin:0 0 7px;break-inside:avoid}
+  .sources a{color:#2b5fb3;text-decoration:none;word-break:break-all}
+  .tag{display:inline-block;background:#eef1f7;color:#1f3864;border-radius:5px;padding:0 6px;font-size:10.5px;margin-right:5px;font-weight:600}
+  footer{color:var(--mut);font-size:11.5px;margin-top:24px;text-align:center}
+  @media(max-width:760px){.sources ol{columns:1}}
+
+  figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  figure svg{width:100%;height:auto;display:block}
+  figure figcaption{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}
+  .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:6px 0 18px}
+  .gallery{display:flex;flex-direction:column;gap:18px;margin:10px 0 4px}
+  .gallery figure{width:100%;max-width:780px;margin:0 auto}
+  .gallery figure img{width:auto;max-width:100%;max-height:560px;border-radius:8px;border:1px solid var(--line);display:block;margin:0 auto;background:#0c0f16}
+  .gallery .att{font-size:11px;color:var(--mut);margin-top:5px}
+  .gallery .att a{color:#2b5fb3;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>腾讯心悦会员 × 网易游戏会员体系 · 横向对比</h1>
+  <p>调研 2026-06-15 ｜ 维度成行、四套体系成列 ｜ 含权益×等级解锁矩阵 / 数值模型 / 生命周期 ｜ 来源见单元格链接与底部清单</p>
+</header>
+<nav>
+  <a href="#overview">总览对比</a>
+  <a href="#matrix">权益×等级解锁矩阵</a>
+  <a href="#model">达成难度·数值模型</a>
+  <a href="#life">生命周期·反流失</a>
+  <a href="#sources">来源</a>
+</nav>
+<div class="wrap">
+
+  <section id="overview">
+    <h2 class="sec">① 总览对比</h2>
+    <p class="desc">心悦=腾讯；其余三列=网易。阈值/价格以官方版本为准，标「约」者为按规则推算。</p>
+    <div class="legend">
+      <span class="lg"><span class="dot" style="background:var(--tenc)"></span>腾讯·心悦（红）</span>
+      <span class="lg"><span class="dot" style="background:var(--ne)"></span>网易系（绿）：会员俱乐部 / 超级·大会员 / 大神</span>
+    </div>
+    <div class="controls" id="filters"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th style="background:var(--navy);width:66px">维度</th>
+          <th style="background:var(--navy);width:104px">子项</th>
+          <th style="background:var(--tenc)">腾讯·心悦俱乐部</th>
+          <th style="background:#2e6b4f">网易·游戏会员俱乐部</th>
+          <th style="background:#2e6b4f">网易·超级/大会员/联合年卡</th>
+          <th style="background:#2e6b4f">网易大神 App</th>
+          <th style="background:#3a4a6b">来源</th>
+        </tr></thead>
+        <tbody id="ov-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <h2 class="sec">② 权益 × 等级 解锁矩阵</h2>
+    <p class="desc">✔=该级可享；<span class="unlock">解锁</span>=首次在此级解锁。心悦逐级权益官方未全公开，为公开资料整理+合理推断；网易据官方《会员俱乐部介绍/Beta》页，确定性高。</p>
+    <h3 style="font-size:14px;color:#a83a36;margin:6px 0">腾讯·心悦俱乐部（游戏家 → V5）</h3>
+    <div class="tablewrap"><table id="m-xy"></table></div>
+    <div class="note">客服热线归属据公开资料（心悦2/3=4008812345、心悦4/5=4001508888）；生日礼遇 / 传奇悦享会的具体解锁级为推断，落地以官方为准。</div>
+    <h3 style="font-size:14px;color:#2e6b4f;margin:18px 0 6px">网易·游戏会员俱乐部（VIP0 → VIP6，据官方页）</h3>
+    <div class="tablewrap"><table id="m-ne"></table></div>
+    <div class="note" style="background:#eef7f0;border-color:#cfe6d6;color:#2e6b4f">外观「VIP1以上登录指定游戏可领」；8.8折「VIP4以上」；新游测试资格与98元大会员「VIP5以上」——均据官方页，已实时核验。</div>
+  </section>
+
+  <section id="model">
+    <h2 class="sec">③ 达成难度 · 数值模型</h2>
+    <p class="desc">算法与上限为按官方规则推算的“量级参考”，非官方披露；用于设计自家阈值与漏斗。</p>
+    <div class="figs"><figure><svg viewBox="0 0 515 280" xmlns="http://www.w3.org/2000/svg" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect x="72" y="16" width="12" height="12" rx="2" fill="#a83a36"/><text x="89" y="26" font-size="12" fill="#333">心悦·成长值</text><rect x="190" y="16" width="12" height="12" rx="2" fill="#2e6b4f"/><text x="207" y="26" font-size="12" fill="#333">网易·积分</text><line x1="125.7" y1="40" x2="125.7" y2="246" stroke="#e3e6ec" stroke-width="1"/><text x="125.7" y="262" font-size="10" fill="#9aa0ab" text-anchor="middle">1万</text><line x1="260.0" y1="40" x2="260.0" y2="246" stroke="#e3e6ec" stroke-width="1"/><text x="260.0" y="262" font-size="10" fill="#9aa0ab" text-anchor="middle">10万</text><line x1="394.3" y1="40" x2="394.3" y2="246" stroke="#e3e6ec" stroke-width="1"/><text x="394.3" y="262" font-size="10" fill="#9aa0ab" text-anchor="middle">100万</text><text x="6" y="59" font-size="11" fill="#555">第1档</text><rect x="72" y="46" width="13.3" height="9" rx="2" fill="#a83a36"/><text x="89.3" y="54" font-size="10" fill="#a83a36">0.5万</text><rect x="72" y="58" width="13.3" height="9" rx="2" fill="#2e6b4f"/><text x="89.3" y="66" font-size="10" fill="#2e6b4f">0.5万</text><text x="6" y="93" font-size="11" fill="#555">第2档</text><rect x="72" y="80" width="117.8" height="9" rx="2" fill="#a83a36"/><text x="193.8" y="88" font-size="10" fill="#a83a36">3万</text><rect x="72" y="92" width="77.4" height="9" rx="2" fill="#2e6b4f"/><text x="153.4" y="100" font-size="10" fill="#2e6b4f">1.5万</text><text x="6" y="127" font-size="11" fill="#555">第3档</text><rect x="72" y="114" width="188.0" height="9" rx="2" fill="#a83a36"/><text x="264.0" y="122" font-size="10" fill="#a83a36">10万</text><rect x="72" y="126" width="134.6" height="9" rx="2" fill="#2e6b4f"/><text x="210.6" y="134" font-size="10" fill="#2e6b4f">4万</text><text x="6" y="161" font-size="11" fill="#555">第4档</text><rect x="72" y="148" width="268.8" height="9" rx="2" fill="#a83a36"/><text x="344.8" y="156" font-size="10" fill="#a83a36">40万</text><rect x="72" y="160" width="188.0" height="9" rx="2" fill="#2e6b4f"/><text x="264.0" y="168" font-size="10" fill="#2e6b4f">10万</text><text x="6" y="195" font-size="11" fill="#555">第5档</text><rect x="72" y="182" width="309.3" height="9" rx="2" fill="#a83a36"/><text x="385.3" y="190" font-size="10" fill="#a83a36">80万</text><rect x="72" y="194" width="228.4" height="9" rx="2" fill="#2e6b4f"/><text x="304.4" y="202" font-size="10" fill="#2e6b4f">20万</text><text x="6" y="229" font-size="11" fill="#555">第6档</text><rect x="72" y="216" width="362.7" height="9" rx="2" fill="#a83a36"/><text x="438.7" y="224" font-size="10" fill="#a83a36">200万</text><rect x="72" y="228" width="281.9" height="9" rx="2" fill="#2e6b4f"/><text x="357.9" y="236" font-size="10" fill="#2e6b4f">50万</text></svg><figcaption>各档位入会门槛对比（对数刻度）。档位1–6对应 心悦 游戏家Pro/V1/V2/V3/V4/V5（成长值）与 网易 VIP1–VIP6（积分）。可见心悦中高段门槛抬升更陡，顶档达 200万成长值≈年充20万元。<br>来源：心悦成长规则 / 网易《新积分规则》官方页。</figcaption></figure><figure><svg viewBox="0 0 470 283" xmlns="http://www.w3.org/2000/svg" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><polygon points="32.0,14 232.0,14 172.0,56 92.0,56" fill="#5b78b0"/><text x="132" y="40" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">100%</text><circle cx="262" cy="35" r="5" fill="#5b78b0"/><text x="276" y="33" font-size="12.5" fill="#2c3340" font-weight="bold">注册用户</text><text x="276" y="49" font-size="11" fill="#6b7280">占比 100%</text><polygon points="92.0,65 172.0,65 155.0,107 109.0,107" fill="#47649e"/><text x="132" y="91" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">~40%</text><circle cx="262" cy="86" r="5" fill="#47649e"/><text x="276" y="84" font-size="12.5" fill="#2c3340" font-weight="bold">月活会员</text><text x="276" y="100" font-size="11" fill="#6b7280">占比 ~40%</text><polygon points="109.0,116 155.0,116 155.0,158 109.0,158" fill="#36538c"/><text x="132" y="142" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">~8–15%</text><circle cx="262" cy="137" r="5" fill="#36538c"/><text x="276" y="135" font-size="12.5" fill="#2c3340" font-weight="bold">付费会员</text><text x="276" y="151" font-size="11" fill="#6b7280">占比 ~8–15%</text><polygon points="109.0,167 155.0,167 155.0,209 109.0,209" fill="#284679"/><text x="132" y="193" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">~1–3%</text><circle cx="262" cy="188" r="5" fill="#284679"/><text x="276" y="186" font-size="12.5" fill="#2c3340" font-weight="bold">高价值 V3+/VIP4+</text><text x="276" y="202" font-size="11" fill="#6b7280">占比 ~1–3%</text><polygon points="109.0,218 155.0,218 149.0,260 115.0,260" fill="#1f3864"/><text x="132" y="244" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">~0.1%</text><circle cx="262" cy="239" r="5" fill="#1f3864"/><text x="276" y="237" font-size="12.5" fill="#2c3340" font-weight="bold">顶级 V5/VIP6</text><text x="276" y="253" font-size="11" fill="#6b7280">占比 ~0.1%</text></svg><figcaption>会员人群分布漏斗（行业经验<b>假设</b>值，非官方）。用于体系建模时估算各层规模与转化目标，真实占比需以自家数据校准。</figcaption></figure></div>
+    <div class="tablewrap"><table id="t-model"></table></div>
+  </section>
+
+  <section id="life">
+    <h2 class="sec">④ 生命周期 · 反流失</h2>
+    <p class="desc">前两列为两家现状对比，末列（绿底）为可直接落地的设计建议。</p>
+    <div class="tablewrap"><table id="t-life"></table></div>
+  </section>
+
+  <section id="sources" class="sources">
+    <h2>来源清单（官方优先）</h2>
+    <ol id="srclist"></ol>
+    <p style="font-size:11px;color:var(--mut);margin:10px 0 0">说明：国内大会员/联合年卡的合作方与定价为公开促销口径，可能随官方调整；落地前请以最新官方页面复核。</p>
+  </section>
+
+  <footer>制作于 2026-06-15 · 公开资料整理，部分数值为按规则推算或行业假设（表中已标注）。</footer>
+</div>
+
+<script>
+const SRC={
+ xyrule:["心悦会员成长规则（官方）","https://xinyue.qq.com/act/a20220701graderules/index.html"],
+ sina:["新浪·心悦等级调整","https://k.sina.cn/article_2793824381_a686607d01902d93x.html"],
+ sohu1:["搜狐·心悦等级权益解析","https://www.sohu.com/a/886852725_267471"],
+ g9a:["九游·心悦1级要多少钱","https://www.9game.cn/news/1916178.html"],
+ g9G:["九游·心悦G分怎么得","https://www.9game.cn/news/2201559.html"],
+ youxia:["游侠·心悦等级价格表","https://m.ali213.net/news/gl2312/1277715.html"],
+ xyapp:["心悦俱乐部App(App Store)","https://apps.apple.com/cn/app/id1156439976"],
+ neIntro:["网易游戏会员俱乐部介绍（官方）","https://game.163.com/news/2018/10/25/442_781847.html"],
+ neFaq:["网易会员俱乐部常见问题（官方）","https://game.163.com/news/2018/10/25/442_781848.html"],
+ neBeta:["网易会员俱乐部Beta·8大权益（官方）","https://jianghu.163.com/2018/10/29/25597_782202.html"],
+ nePts:["网易会员俱乐部新积分规则（官方·VIP阈值表）","https://game.163.com/news/2018/12/20/442_791678.html"],
+ neSuper:["网易超级会员&大会员权益常见问题（官方）","https://game.163.com/news/2018/10/25/442_781849.html"],
+ ne2020:["网易联合年卡3选1·超级会员（官方·2020）","https://game.163.com/news/2020/05/22/18455_882516.html"],
+ chuapp:["触乐·如何评价网易游戏会员体系","http://www.chuapp.com/mobile/285874.html"],
+ qiyu:["网易游戏超级会员官网","https://qiyu.163.com/index2.html"],
+ neHy:["网易游戏会员俱乐部 现网入口","https://game.163.com/hy/"],
+ baikeNe:["网易游戏会员·百度百科","https://baike.baidu.com/item/网易游戏会员/23773108"],
+ gamersky:["游民星空·网易大神等级系统升级","https://ol.gamersky.com/news/202005/1287200.shtml"],
+ baikeDs:["网易大神·百度百科","https://baike.baidu.com/item/网易大神/22599382"],
+ zhihu:["知乎·网易大神产品体验报告","https://zhuanlan.zhihu.com/p/109755763"],
+ bili:["Extrabux·B站大会员全攻略","https://www.extrabux.com/chs/guide/8799533"],
+ biliLv:["应用宝·B站等级解析","https://sj.qq.com/blog/1747725443000"],
+ miyo:["米游社（App Store）","https://apps.apple.com/cn/app/id1470182559"],
+};
+const DIMCLR={基础定位:"#41506e",入会门槛:"#41506e",等级成长:"#41506e",覆盖范围:"#41506e",权益清单:"#41506e",运营玩法:"#41506e",平台入口:"#41506e"};
+
+const ROWS=[
+ ["基础定位","一句话定位","腾讯游戏「玩家成长互动的高端平台」，重度付费向，按消费成长值定级的尊享俱乐部。","打通网易旗下全部游戏底层积分的<b>免费跨游戏统一会员</b>；前身「奇遇俱乐部」，2018迭代升级。","在免费会员之上叠加的<b>付费年卡</b>：超级会员（游戏内折扣）＋大会员/联合年卡（跨界生活权益）。","网易游戏官方<b>精英玩家社区App</b>；非付费会员，成长等级＋达人认证驱动的身份体系。",["xyrule","neIntro","chuapp"]],
+ ["基础定位","运营方/上线","腾讯互娱；心悦俱乐部（早期贵宾俱乐部），现6.x版。","网易游戏；2018-10升级上线，2026仍运营。","网易游戏；2018-11首发超级/大会员，2020-05升级联合年卡3选1。","网易游戏；2018上线，2020-05成就与等级系统升级。",["neBeta","baikeNe","baikeDs"]],
+ ["基础定位","是否付费","免费注册即游戏家；高等级靠真实充值累积，资格不单卖。","<b>完全免费</b>，注册即VIP0，靠玩与互动升级。","<span class='num'>付费</span>：超级会员328元/年；大会员单办898元/年（VIP5仅98元）；联合年卡328元/年。","免费，无付费门槛；变现靠社区生态。",["neIntro","chuapp"]],
+ ["入会门槛","入会方式","QQ或微信登录心悦App/官网即游戏家（0元）；<b>QQ与微信账号独立、成长值不互通</b>。","网易通行证登录会员App/官网，免费激活即VIP0；首登返还过去一年积分。","需先是会员俱乐部用户再付费开通；VIP5–V6享98元升级大会员优惠价。","下载大神App、注册即用；扫码绑定游戏账号。",["xyrule","nePts"]],
+ ["入会门槛","等级数","<b>7级</b>：游戏家→Pro→V1→V2→V3→V4→V5。","<b>7级</b>：VIP0→VIP1→…→VIP6。","卡种制（非等级）：超级/大会员/联合年卡(3选1)。","个人等级<b>8级</b>；另有达人/身份/官方三类认证。",["xyrule","nePts","baikeDs"]],
+ ["入会门槛","定级依据","<b>成长值</b>——过去365天累计总和，达标自动升级。","<b>成长积分</b>——最近13个月总和，每日更新、每月1日结算。","按年付费购买，与等级解耦；大会员优惠价绑VIP5–V6。","<b>神力值/经验</b>累积；认证另走审核。",["xyrule","nePts"]],
+ ["等级成长","等级与门槛","游戏家0｜Pro <span class='num'>5,000</span>(约￥500)｜V1 <span class='num'>30,000</span>(约￥3千)｜V2 <span class='num'>100,000</span>(约￥1万)｜V3 <span class='num'>400,000</span>(约￥4万)｜V4 <span class='num'>800,000</span>(约￥8万)｜V5 <span class='num'>2,000,000</span>(约￥20万/年)。单位=成长值。2022.09的6.0调整：V1由5万降至3万、V3由80万降至40万、新增V4/V5。","VIP0 0｜VIP1 <span class='num'>5,000</span>｜VIP2 <span class='num'>15,000</span>｜VIP3 <span class='num'>40,000</span>｜VIP4 <span class='num'>100,000</span>｜VIP5 <span class='num'>200,000</span>｜VIP6 <span class='num'>500,000</span>。单位=积分（官方表，已实拍核验）。","无等级阈值，以卡种区分；联合年卡老会员续费同样3选1。","8级（经验阈值随版本调整，官方未完整公开）。",["sina","nePts","sohu1"]],
+ ["等级成长","成长值/积分获取","①每日首登+50（日限1）；②充值1元=10成长值，按实付算(9.1折充100=910)；③首激活+2000(365天失效)；④财付通LV3+一次2000/LV4+5000/超级VIP1万；⑤活动每月最高+1200。仅消费方得分，不可转赠。","①在线每天最高50(点卡72)，连登翻倍上限2倍；②消费：手游=充值、免费端游=道具、点卡端游=点卡；③签到/宝箱/活动。未来大神App、论坛互动也计入。","超级会员额外<b>2倍积分</b>加速；其余沿用俱乐部规则。","登录＋扫码登录游戏＋发动态＋点赞5次等<b>升级任务</b>获经验。",["xyrule","g9a","nePts"]],
+ ["等级成长","有效期/升降级","有效期1年自升级日算；期内成长值降不降级；到期按近365天重判；升级即刷新。","升级后<b>13个自然月</b>有效期；期内积分降不降级；到期或每月1日结算低于当前等级20%则降级。","按年有效到期续费；不涉及成长降级。","等级只升不降；认证需维持。",["xyrule","nePts"]],
+ ["等级成长","历史/激活返还","首激活赠2000(365天后失效)；财付通会员可叠加领取。","首登返还过去13自然月积分，<b>分批</b>：首登30%、满3天+15%、满7天+15%、满10天+20%、满14天+20%（已实拍核验）。","/（沿用俱乐部）","/（任务即时发经验）",["g9a","nePts"]],
+ ["覆盖范围","覆盖游戏","腾讯重度/主力：王者荣耀、和平精英、DNF(端/手)、LOL(端/手·激斗峡谷)、CF/CFM、QQ飞车、天龙八部、欢乐斗地主、红警OL、光与夜之恋、天涯明月刀、妄想山海等。","目标覆盖网易全部游戏。首批22款(梦幻西游端/手、大话西游手游、阴阳师、天下3、新倩女幽魂、楚留香/一梦江湖、荒野行动、决战平安京、天谕等)；二批加逆水寒、率土之滨、明日之后等。","随俱乐部覆盖；超级会员折扣按已绑定游戏生效(每月绑1款主力)。","覆盖网易全部游戏的社区，按游戏分圈子。",["neIntro","neBeta","chuapp"]],
+ ["覆盖范围","覆盖广度","心悦App聚合王者营地、DNF助手、和平营地、掌盟(LOL)、掌上WeGame、道聚城等助手矩阵；每日G分约43款，礼包90+款。","一套积分体系横跨全部网易游戏，跨游戏共享等级与外观；首批20+款已做分等级外观。","跨界到生活/出行/音频(联合年卡)与网易系全家桶(大会员)。","跨游戏UGC社区：资讯/攻略/直播/找搭子。",["g9G","neBeta"]],
+ ["覆盖范围","账号体系","QQ、微信双账号且<b>互不相通</b>，各自独立计级。","网易通行证统一账号；同一通行证下多游戏角色共享外观/称号。","绑网易通行证；联合年卡兑第三方(携程/饿了么/喜马拉雅)。","网易通行证；与游戏账号扫码互通。",["xyrule","nePts"]],
+ ["权益清单","权益大类","<b>六大特权</b>：游戏、G分、线下、生活、服务、传奇悦享会。","<b>8大类、上百种</b>：专属外观、新游预约、夺宝抽奖、周边折扣、游戏礼包、VIP客服、积分返还、会员商城等。","超级会员：折扣+外观+首充8折+新手礼包+2倍积分+尊享客服；大会员/联合年卡：跨界生活权益。","<b>5类</b>：身份、功能、装扮、福利、其他。",["sohu1","neBeta","baikeDs"]],
+ ["权益清单","外观/身份","各游戏专属外观、等级铭牌；高等级专属称号。","<b>免费入会即送</b>与等级对应专属VIP外观(头像框/称号)，随级解锁，VIP1以上可领。","超级会员专属头像框/称号、皮肤/时装/坐骑(各游戏不同)。","等级解锁头像框、表情包、聊天气泡等装扮。",["neBeta","chuapp","baikeDs"]],
+ ["权益清单","折扣","G分折扣、超值购卡(Pro解锁心悦商城)；周边商城折扣。","VIP4以上「网易游戏印象」周边商城<b>最高8.8折</b>。","超级会员每月约<span class='num'>120元</span>游戏内折扣；新游/首充8折(每年4次)。「花328省2360」。","/（非折扣型）",["sohu1","neBeta","chuapp"]],
+ ["权益清单","专属客服","心悦2/3热线 <b>4008812345</b>；心悦4/5尊享热线 <b>4001508888</b>。","VIP客服：<b>VIP2以上</b>问题/Bug优先响应。","超级会员尊享/专属客服(Bug优先)。","社区举报/反馈，非专属热线。",["sohu1","neBeta"]],
+ ["权益清单","新游特权","新游封测/限量体验资格可用G分兑换。","独立新游预约通道；<b>VIP5以上直接获新游测试资格</b>。","新游充值8折。","新游资讯首发、预约、试玩招募。",["g9G","neBeta"]],
+ ["权益清单","线下/高阶","线下特权V1解锁；顶级「<b>传奇悦享会</b>」专属高阶权益、定制周边、线下邀请。","/（以线上为主）","/","线下玩家活动、官方见面会(达人/高活跃)。",["sohu1","neBeta"]],
+ ["权益清单","跨界/生活","生活特权(生活福利、合作权益)。","/（俱乐部内以游戏权益为主）","<b>联合年卡3选1</b>：携程VIP/饿了么(外卖红包6次、大杯咖啡10元、生鲜免配送费)/喜马拉雅(1.5万+听书包、精选好课)；<b>大会员</b>=网易游戏+考拉+严选+云音乐+邮箱五大全家桶(60+项)。","/",["ne2020","chuapp"]],
+ ["运营玩法","日常任务","每日首登得成长值、王者每日任务(成长值≥1万得荣耀币)、各游戏日常。","在线时长积分、连登翻倍、签到。","/（以付费权益为主）","登录、发动态、点赞、扫码登录等升级任务获经验。",["xyrule","nePts"]],
+ ["运营玩法","签到/抽奖/理财","每日签到+2G、<b>每日理财</b>(购理财领收益换G分)、红包/红包雨。","俱乐部签到、宝箱抽奖、奇遇系列。","/","签到、任务、社区活动。",["g9G","nePts"]],
+ ["运营玩法","成长激励","<b>双轨</b>：成长值(定级，仅充值/登录/活动)＋G分(可消耗兑换)。","<b>单轨积分</b>：既定级又可消耗兑换；13月滚动结算形成持续在线激励。","2倍积分加速；折扣权益按月释放促活与续费。","神力值升级+影响力排名+达人认证，激励持续产出。",["g9G","nePts"]],
+ ["运营玩法","社区/UGC","心悦App偏福利与工具，社区属性弱。","俱乐部内互动可得分；规划接入大神App、论坛互动计入积分。","/","<b>核心</b>：动态/圈子/实时聊天/找搭子/直播/攻略/影响力排名/达人认证。",["g9G","neBeta","baikeDs"]],
+ ["运营玩法","付费转化","成长值=充值驱动，等级本身即转化漏斗；高等级靠持续大额充值维系。","免费养成沉淀用户，再向超级/大会员/联合年卡导流。","用「省钱」叙事(省2360/省6305)+VIP5专属98元钩子转化高价值用户。","社区沉淀→引流各游戏与会员体系，降低买量成本。",["chuapp","neSuper"]],
+ ["平台入口","App/官网","心悦俱乐部App；官网 xinyue.qq.com。","网易游戏会员App；官网 huiyuan.163.com、qiyu.163.com；公众号「网易游戏会员俱乐部」。","同俱乐部入口内开通；官网 qiyu.163.com。","网易大神App。",["xyapp","neHy","qiyu"]],
+];
+
+const COLS_XY=["权益项","游戏家","游戏家Pro","心悦V1","心悦V2","心悦V3","心悦V4","心悦V5"];
+const MAT_XY=[
+ ["游戏专属外观/铭牌","✔","✔","✔","✔","✔","✔","✔"],
+ ["游戏专属礼包(随级增多)","✔","✔","✔","✔","✔","✔","✔"],
+ ["G分体系 / G分商城","✔","✔","✔","✔","✔","✔","✔"],
+ ["周边商城 + G分折扣","解锁","✔","✔","✔","✔","✔","✔"],
+ ["超值购卡 + 心悦商城","/","解锁","✔","✔","✔","✔","✔"],
+ ["线下活动报名","/","/","解锁","✔","✔","✔","✔"],
+ ["专属客服热线4008812345","/","/","/","解锁","✔","✔","✔"],
+ ["生日礼遇(推断)","/","/","/","解锁","✔","✔","✔"],
+ ["尊享客服热线4001508888","/","/","/","/","/","解锁","✔"],
+ ["传奇悦享会(定制周边/线下邀请)","/","/","/","/","/","解锁","✔"],
+];
+const COLS_NE=["权益项","VIP0","VIP1","VIP2","VIP3","VIP4","VIP5","VIP6"];
+const MAT_NE=[
+ ["积分兑换游戏礼包","✔","✔","✔","✔","✔","✔","✔"],
+ ["夺宝抽奖(奇遇系列)","✔","✔","✔","✔","✔","✔","✔"],
+ ["新游预约独立通道","✔","✔","✔","✔","✔","✔","✔"],
+ ["专属VIP外观(头像框/称号)","/","解锁","✔","✔","✔","✔","✔"],
+ ["VIP客服优先响应","/","/","解锁","✔","✔","✔","✔"],
+ ["周边商城最高8.8折","/","/","/","/","解锁","✔","✔"],
+ ["新游测试资格(直接获得)","/","/","/","/","/","解锁","✔"],
+ ["98元优惠升级大会员","/","/","/","/","/","解锁","✔"],
+];
+
+const MODEL=[["项目","腾讯·心悦(成长值)","网易·会员俱乐部(积分)","说明 / 借鉴"],
+ ["非充值年上限(满勤)","登录50/日×365≈18,250；活动≤1,200/月×12≤14,400；合计≈<b>32,650</b>","在线≤50/日(点卡72)×365≈18,250(点卡26,280)；连登翻倍上限≤36,500(点卡≤52,560)","网易把“在线翻倍”做进上限→白嫖天花板更高，更鼓励纯活跃；心悦活动分有月上限封顶"],
+ ["到各级的近似净充值","Pro≈0元(满勤即够)｜V1≈白嫖满勤接近(否则约￥1.2k)｜V2≈<b>￥8.2k</b>｜V3≈<b>￥38k</b>｜V4≈<b>￥78k</b>｜V5≈<b>￥19.8万</b>","VIP1/VIP2 纯活跃可达｜VIP3 满年活跃+少量消费｜VIP4 封顶仍需明显消费｜VIP5/VIP6 必须重度消费","心悦中高段≈纯付费门槛(￥)，网易低段可“肝”到、高段才靠“氪”——定位差异的根因"],
+ ["估算口径","净充值≈(门槛−满勤登录18,250)/10，未计活动与财付通赠送","在线上限=单日上限×365×(连登≤2倍)，官方仅给单日上限与翻倍规则","落地建议：把“可肝上限”卡在你想要的免费层封顶等级处"],
+ ["人群漏斗(假设·非官方)","注册100% → 月活~40% → 付费~8–15% → 高价值(V3+)~1–3% → 顶级(V5)~0.1%","注册100% → 月活~40% → 付费~8–15% → 高价值(VIP4+)~1–2% → 顶级(VIP6)~0.1%","行业经验区间，仅供建模假设；真实分布以自家数据校准"],
+ ["设计启示","“纯氪”定级=强付费信号、易做高客单，但白嫖用户成长感弱","“肝+氪”多源积分=拉活跃、扩基数，再分层向付费转化","结论：基数靠网易式多源积分，利润靠心悦式高阶+付费订阅"],
+];
+
+const LIFE=[["环节","腾讯·心悦","网易·会员俱乐部","可照搬的设计建议"],
+ ["有效期机制","等级有效期1年，自升级日算；过去365天滚动重算","升级后13个自然月有效期；成长积分=最近13个月滚动","滚动窗口=老分自动过期→制造“掉级焦虑”，是持续投入的核心引擎，建议照搬"],
+ ["降级保护","有效期内成长值降不降级；到期才重判","有效期内积分降不降级；每月1日结算低于当前级20%才降","给“缓冲带”而非硬降；可设降级缓冲期+预警"],
+ ["升级续命","升级即刷新有效期(再续1年)","升级/降级均重设有效期","“升一级=续命一年”形成向上拉力，建议保留"],
+ ["新人钩子","首激活赠2000成长值(365天失效)+财付通可叠加","首登返还过去13月积分，分批锁登录(3/7/10/14天)","“历史返还分批解锁”把新人留存拉到两周，强留存设计，强烈建议照搬"],
+ ["会员日/周期活动","签到/理财/红包雨持续发G分","会员日积分翻倍(购周边)、奇遇玩法","固定“会员日”制造周期峰值；签到/理财/红包做日活地基"],
+ ["续费挽留","/(无年费，靠持续充值)","超级会员/联合年卡年付到期续费；老会员加价购","付费层做阶梯续费折扣+到期前7/15/30天提醒"],
+ ["高价值召回","顶级专属客服/线下/悦享会维系","VIP5–V6 专属98元升级大会员钩子","对高价值用户用“专属优惠价/专属权益”做定向召回"],
+ ["照搬清单(汇总)","/","/","①临期7/15/30天提醒 ②降级缓冲期 ③断签补签找回 ④沉睡专属礼 ⑤生日礼 ⑥续费折扣阶梯 ⑦首充历史返还分批锁登录"],
+];
+
+const KPI=[["类别","指标","定义/口径","健康度看点"],
+ ["渗透","会员渗透率","激活会员数 / 总活跃用户","免费会员基数是否铺开"],
+ ["渗透","付费会员渗透率","付费会员数 / 会员总数","免费→付费转化效率"],
+ ["价值","ARPPU","付费会员总收入 / 付费会员数","高价值层贡献"],
+ ["价值","会员ARPU倍数","会员ARPU / 非会员ARPU","会员是否真的拉高客单"],
+ ["价值","各等级人均充值","该等级总充值 / 该等级人数","校准等级阈值是否合理"],
+ ["留存","会员次月/年留存","留存会员 / 期初会员","成长与有效期机制是否锁人"],
+ ["留存","续费率(付费层)","到期续费 / 到期应续","付费订阅黏性"],
+ ["留存","升级率/降级率","期内升/降级人数 / 会员数","成长曲线与掉级焦虑是否健康"],
+ ["权益","权益核销率","已领/已用 / 已发放","权益是否被感知与使用"],
+ ["权益","积分/G分核销率","已消耗 / 已发放积分","积分经济是否流动、负债是否可控"],
+ ["活跃","会员DAU占比","会员DAU / 总DAU","会员是否更活跃"],
+ ["活跃","签到率/任务完成率","完成人数 / 会员数","日常运营抓手有效性"],
+ ["商业","会员增量收入","可归因增量GMV/充值","体系ROI"],
+ ["商业","异业合作净收益","联合年卡等合作净收益","付费跨界包的账要算平"],
+];
+
+const EXT=[["平台","类型","入会/门槛","等级体系","核心权益","价格","对我们的借鉴"],
+ ["B站(哔哩哔哩)","成长等级+付费会员","免费注册即Lv0；大会员付费","用户等级Lv0–6(经验:Lv2=200/Lv3=1500/Lv4=4500/Lv5=10800/Lv6=28800)","Lv:邀请码/身份;大会员:抢先看番、会员专享、免费音乐、游戏礼包、月度券、B币、彩色弹幕、1080P+杜比+HDR","大会员年约￥108(超级大会员更高)","“免费成长等级+付费大会员”双层，与网易“免费俱乐部+付费超会”最像，最值得直接借鉴",["bili","biliLv"]],
+ ["米哈游/米游社","重社区·无统一付费会员","免费;社区等级+签到","社区等级+经验+米游币","签到、米游币兑换、社区工具、游戏福利;付费在单游戏(月卡/纪行)","社区免费;单游戏月卡约￥30/纪行约￥68","“重社区轻会员”:不做跨游戏会员，用社区+单游戏订阅承接付费",["miyo"]],
+ ["TapTap","平台等级·无经典VIP","免费","用户等级+成就/认证","评测、关注、社区身份、厂商福利、玩家成就","免费","以内容/社区身份激励为主，可作“轻量身份体系”参考",[]],
+];
+
+function chips(keys){return (keys||[]).map(k=>{const s=SRC[k];return s?`<a href="${s[1]}" target="_blank" rel="noopener" title="${s[0]}">${s[0].split('·')[0].replace(/（.*?）/g,'').slice(0,8)}</a>`:''}).join('');}
+function fmt(t){return String(t).replace(/｜/g,'<br>').replace(/([①②③④⑤⑥⑦])/g,'<br>$1').replace(/^<br>/,'');}
+function cell(v){const s=String(v);if(s==='✔')return `<td class="ok">✔</td>`;if(s==='解锁')return `<td><span class="unlock">解锁</span></td>`;if(s==='—'||s==='/')return `<td class="no">/</td>`;return `<td>${v}</td>`;}
+
+// overview (horizontal dimension label)
+(function(){const dims=[];ROWS.forEach(r=>{if(!dims.includes(r[0]))dims.push(r[0]);});let html='';
+ dims.forEach(dim=>{const items=ROWS.filter(r=>r[0]===dim);items.forEach((r,i)=>{html+='<tr data-dim="'+dim+'"'+(i===0?' class="grp"':'')+'>';
+ if(i===0)html+=`<td class="dimcell" rowspan="${items.length}" style="background:${DIMCLR[dim]}">${dim}</td>`;
+ html+=`<td class="subcell">${r[1]}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td><td>${fmt(r[4])}</td><td>${fmt(r[5])}</td><td class="src">${chips(r[6])}</td></tr>`;});});
+ document.getElementById('ov-body').innerHTML=html;
+ const fbox=document.getElementById('filters');fbox.innerHTML='<button class="active" data-f="all">全部维度</button>'+dims.map(d=>`<button data-f="${d}">${d}</button>`).join('');
+ fbox.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;[...fbox.children].forEach(b=>b.classList.remove('active'));e.target.classList.add('active');const f=e.target.dataset.f;
+ [...document.querySelectorAll('#ov-body tr')].forEach(tr=>tr.style.display=(f==='all'||tr.dataset.dim===f)?'':'none');});})();
+
+function buildMatrix(id,cols,data,headbg){let h='<thead><tr>'+cols.map((c,i)=>`<th style="background:${i===0?'#3a4a6b':headbg};${i===0?'min-width:180px':'text-align:center'}">${c}</th>`).join('')+'</tr></thead><tbody>';
+ data.forEach(row=>{h+='<tr>'+row.map((v,i)=>i===0?`<td class="subcell">${v}</td>`:cell(v)).join('')+'</tr>';});
+ document.getElementById(id).innerHTML=h+'</tbody>';}
+buildMatrix('m-xy',COLS_XY,MAT_XY,'#a83a36');
+buildMatrix('m-ne',COLS_NE,MAT_NE,'#2e6b4f');
+
+function buildTable(id,data,opt={}){const head=data[0];let h='<thead><tr>'+head.map((c,i)=>`<th style="background:${opt.headbg?opt.headbg[i]||'#1f3864':'#1f3864'}">${c}</th>`).join('')+'</tr></thead><tbody>';
+ for(let r=1;r<data.length;r++){h+='<tr>'+data[r].map((v,i)=>{let extra='';if(i===0)extra='class="subcell" style="white-space:nowrap"';if(opt.greenLast&&i===data[r].length-1)extra='style="background:#E8F3EC"';return `<td ${extra}>${i===0?v:fmt(v)}</td>`;}).join('')+'</tr>';}
+ document.getElementById(id).innerHTML=h+'</tbody>';}
+buildTable('t-model',MODEL,{headbg:['#1f3864','#a83a36','#2e6b4f','#1f3864']});
+buildTable('t-life',LIFE,{headbg:['#1f3864','#a83a36','#2e6b4f','#2e6b4f'],greenLast:true});
+
+
+document.getElementById('srclist').innerHTML=Object.values(SRC).map(s=>`<li><span class="tag">源</span><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
+</script>
+</body>
+</html>
